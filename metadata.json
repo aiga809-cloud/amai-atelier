@@ -1,0 +1,6 @@
+{
+  "name": "AMAI ATELIER | Boutique Japonaise & Collectibles",
+  "description": "Boutique de colección, papelería artesanal, anime vintage, figuras y tesoros de inspiración japonesa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
