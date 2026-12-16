@@ -2,9 +2,19 @@
 
 @layer base {
   :root {
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: "Aclonica", sans-serif;
+    --font-sans: "Aclonica", sans-serif;
   }
+
+  body {
+    font-family: "Aclonica", sans-serif;
+  }
+}
+
+.aclonica-regular {
+  font-family: "Aclonica", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .font-serif {
@@ -17,8 +27,8 @@
 
 /* Subtle paper texture overlay */
 .bg-washi {
-  background-color: #FAF7F2;
-  background-image: radial-gradient(#70502E 0.45px, transparent 0.45px), radial-gradient(#70502E 0.45px, #FAF7F2 0.45px);
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#FC8184 0.45px, transparent 0.45px), radial-gradient(#80A1D4 0.45px, #FFFFFF 0.45px);
   background-size: 18px 18px;
   background-position: 0 0, 9px 9px;
 }
@@ -29,14 +39,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF7F2;
+  background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E2CEB1;
+  background: #FC8184;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #70502E;
+  background: #80A1D4;
 }
 
 .no-scrollbar::-webkit-scrollbar {

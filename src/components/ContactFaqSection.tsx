@@ -138,16 +138,16 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
   )}`;
 
   return (
-    <section id="contacte" className="py-10 md:py-12 lg:py-20 bg-white border-b border-[#E2E8F0]">
+    <section id="contacte" className="py-10 md:py-12 lg:py-20 bg-white border-b border-[#80A1D4]/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-6 md:mb-8 lg:mb-10 space-y-1.5 sm:space-y-2">
-          <div className="flex items-center gap-2 text-[#E86F68]">
-            <span className="w-6 h-[2px] bg-[#E86F68]" />
+          <div className="flex items-center gap-2 text-[#FC8184]">
+            <span className="w-6 h-[2px] bg-[#80A1D4]" />
             <span className="text-xs font-sans font-bold uppercase tracking-[0.2em]">
               {t.contactSection.kicker}
             </span>
           </div>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#70502E]">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FC8184]">
             {t.contactSection.title}
           </h2>
           <p className="font-sans text-xs sm:text-sm lg:text-base text-[#475569]">
@@ -158,9 +158,9 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
           {/* Left: Company Contact Info & Physical Address Field */}
           <div className="md:col-span-5 space-y-5">
-            <div className="bg-[#F8FAFC] rounded-xl p-5 border border-[#E2E8F0] space-y-4">
+            <div className="bg-[#80A1D4]/10 rounded-xl p-5 border border-[#80A1D4]/30 space-y-4">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-lg bg-[#FFF1F2] text-[#E86F68] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#FC8184] text-white flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -169,15 +169,15 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                   </p>
                   <a
                     href="mailto:hola@amaiatelier.edu"
-                    className="font-sans text-base font-bold text-[#70502E] hover:text-[#E86F68] transition-colors"
+                    className="font-sans text-base font-bold text-[#1E293B] hover:text-[#FC8184] transition-colors"
                   >
                     hola@amaiatelier.edu
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 pt-3 border-t border-[#E2E8F0]">
-                <div className="w-10 h-10 rounded-lg bg-[#E2CEB1] text-[#70502E] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 pt-3 border-t border-[#80A1D4]/20">
+                <div className="w-10 h-10 rounded-lg bg-[#80A1D4] text-white flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -186,15 +186,15 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                   </p>
                   <a
                     href="tel:+9462712372"
-                    className="font-sans text-base font-bold text-[#70502E] hover:text-[#E86F68] transition-colors"
+                    className="font-sans text-base font-bold text-[#1E293B] hover:text-[#FC8184] transition-colors"
                   >
                     +9462712372
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 pt-3 border-t border-[#E2E8F0]">
-                <div className="w-10 h-10 rounded-lg bg-[#FFF1F2] text-[#E86F68] flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-3.5 pt-3 border-t border-[#80A1D4]/20">
+                <div className="w-10 h-10 rounded-lg bg-[#FC8184] text-white flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -209,9 +209,9 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
             </div>
 
             {/* Shipping & Returns Summary */}
-            <div className="bg-[#F8FAFC] rounded-xl p-5 border border-[#E2E8F0] space-y-2.5">
-              <div className="flex items-center gap-2 text-[#70502E]">
-                <Truck className="w-5 h-5 text-[#E86F68]" />
+            <div className="bg-[#80A1D4]/10 rounded-xl p-5 border border-[#80A1D4]/30 space-y-2.5">
+              <div className="flex items-center gap-2 text-[#FC8184]">
+                <Truck className="w-5 h-5 text-[#80A1D4]" />
                 <h3 className="font-serif text-xl font-bold">
                   {t.contactSection.shippingTitle}
                 </h3>
@@ -228,15 +228,15 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
               action={FORMSPREE_ENDPOINT}
               method="POST"
               onSubmit={handleSubmit}
-              className="bg-[#F8FAFC] rounded-xl p-6 sm:p-8 border border-[#E2E8F0] space-y-4"
+              className="bg-[#80A1D4]/10 rounded-xl p-6 sm:p-8 border border-[#80A1D4]/30 space-y-4"
             >
-              <h3 className="font-serif text-2xl font-bold text-[#70502E]">
+              <h3 className="font-serif text-2xl font-bold text-[#FC8184]">
                 {t.contactSection.formTitle}
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="text-xs font-bold text-[#70502E]">
+                  <label htmlFor="contact-name" className="text-xs font-bold text-[#1E293B]">
                     {t.contactSection.name}
                   </label>
                   <input
@@ -246,11 +246,11 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#70502E] focus:outline-none focus:border-[#E86F68]"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#80A1D4]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="text-xs font-bold text-[#70502E]">
+                  <label htmlFor="contact-email" className="text-xs font-bold text-[#1E293B]">
                     {t.contactSection.email}
                   </label>
                   <input
@@ -260,13 +260,13 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#70502E] focus:outline-none focus:border-[#E86F68]"
+                    className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#80A1D4]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-subject" className="text-xs font-bold text-[#70502E]">
+                <label htmlFor="contact-subject" className="text-xs font-bold text-[#1E293B]">
                   {t.contactSection.subject}
                 </label>
                 <input
@@ -276,12 +276,12 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#70502E] focus:outline-none focus:border-[#E86F68]"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#80A1D4]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="text-xs font-bold text-[#70502E]">
+                <label htmlFor="contact-message" className="text-xs font-bold text-[#1E293B]">
                   {t.contactSection.message}
                 </label>
                 <textarea
@@ -291,14 +291,14 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#70502E] focus:outline-none focus:border-[#E86F68]"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#E2E8F0] bg-white text-sm text-[#1E293B] focus:outline-none focus:border-[#80A1D4]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitStatus === 'submitting'}
-                className="w-full py-3 px-5 rounded-md bg-[#70502E] hover:bg-[#E86F68] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3 px-5 rounded-md bg-[#80A1D4] hover:bg-[#FC8184] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 {submitStatus === 'submitting' ? (
                   <>
@@ -336,7 +336,7 @@ export const ContactFaqSection: React.FC<ContactFaqSectionProps> = ({
                   </div>
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#E86F68] hover:bg-[#70502E] text-white font-semibold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#FC8184] hover:bg-[#80A1D4] text-white font-semibold transition-colors"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>{t.contactSection.openMailClient}</span>

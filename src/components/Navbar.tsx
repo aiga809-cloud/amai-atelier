@@ -71,8 +71,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all duration-300">
-      {/* Warm Brown Announcement Bar */}
-      <div className="bg-[#70502E] text-white py-1.5 px-4 text-[11px] sm:text-xs font-sans tracking-wide">
+      {/* Soft Blue Announcement Bar */}
+      <div className="bg-[#80A1D4] text-white py-1.5 px-4 text-[11px] sm:text-xs font-sans tracking-wide">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <span className="truncate mx-auto md:mx-0 text-center md:text-left font-semibold">
             {t.hero.announcement}
@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               e.preventDefault();
               onSelectTab('contacte');
             }}
-            className="hidden md:inline-flex items-center gap-1.5 text-[#FFF1F2] hover:text-white transition-colors font-semibold shrink-0"
+            className="hidden md:inline-flex items-center gap-1.5 text-white hover:text-[#FC8184] transition-colors font-semibold shrink-0"
           >
             <Phone className="w-3 h-3" />
             <span>+9462712372</span>
@@ -95,8 +95,8 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div
         className={`w-full transition-all duration-300 border-b ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md border-[#70502E]/12 shadow-sm'
-            : 'bg-white border-[#E2E8F0]'
+            ? 'bg-white/95 backdrop-blur-md border-[#80A1D4]/35 shadow-sm'
+            : 'bg-white border-[#80A1D4]/20'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center lg:hidden">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 -ml-1.5 text-[#70502E] hover:text-[#E86F68] transition-colors"
+                className="p-1.5 -ml-1.5 text-[#1E293B] hover:text-[#80A1D4] transition-colors"
                 aria-label="Obrir menú"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
@@ -125,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <BrandLogo size="sm" variant="horizontal" />
             </a>
 
-            {/* Desktop Navigation (Inici, Productes, Seguimiento de pedidos, Qui som, Contacte, Blog) */}
+            {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
               {navLinks.map((link) => {
                 const isActive = activeTab === link.id;
@@ -137,10 +137,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                       e.preventDefault();
                       onSelectTab(link.id);
                     }}
-                    className={`text-sm font-sans font-semibold transition-colors relative py-1 whitespace-nowrap after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#E86F68] after:transition-all after:duration-300 ${
+                    className={`text-sm font-sans font-semibold transition-colors relative py-1 whitespace-nowrap after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#80A1D4] after:transition-all after:duration-300 ${
                       isActive
-                        ? 'text-[#E86F68] after:w-full'
-                        : 'text-[#70502E] hover:text-[#E86F68] after:w-0 hover:after:w-full'
+                        ? 'text-[#FC8184] after:w-full'
+                        : 'text-[#1E293B] hover:text-[#FC8184] after:w-0 hover:after:w-full'
                     }`}
                   >
                     {link.label}
@@ -153,7 +153,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
                 onClick={onOpenSearch}
-                className="p-2 text-[#70502E] hover:text-[#E86F68] transition-colors rounded-full hover:bg-[#FFF1F2]"
+                className="p-2 text-[#1E293B] hover:text-[#80A1D4] transition-colors rounded-full hover:bg-[#80A1D4]/10"
                 aria-label="Cercar productes"
               >
                 <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
@@ -161,12 +161,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <button
                 onClick={onOpenWishlist}
-                className="relative p-2 text-[#70502E] hover:text-[#E86F68] transition-colors rounded-full hover:bg-[#FFF1F2]"
+                className="relative p-2 text-[#1E293B] hover:text-[#FC8184] transition-colors rounded-full hover:bg-[#80A1D4]/10"
                 aria-label="Favorits"
               >
                 <Heart className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.75]" />
                 {wishlistCount > 0 && (
-                  <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#E86F68] text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-[#FC8184] text-white text-[10px] font-bold flex items-center justify-center">
                     {wishlistCount}
                   </span>
                 )}
@@ -179,9 +179,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setLangDropdownOpen(!langDropdownOpen);
                     setCurrDropdownOpen(false);
                   }}
-                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#70502E] hover:border-[#E86F68] transition-colors rounded-md border border-[#E2E8F0] bg-white whitespace-nowrap"
+                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#1E293B] hover:border-[#80A1D4] transition-colors rounded-md border border-[#E2E8F0] bg-white whitespace-nowrap"
                 >
-                  <Globe className="w-3.5 h-3.5 text-[#70502E]" />
+                  <Globe className="w-3.5 h-3.5 text-[#80A1D4]" />
                   <span>{LANGUAGE_LABELS[language]}</span>
                   <ChevronDown className="w-3 h-3 opacity-60" />
                 </button>
@@ -197,10 +197,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                           setLanguage(langCode);
                           setLangDropdownOpen(false);
                         }}
-                        className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-[#FFF1F2] transition-colors ${
+                        className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-[#80A1D4]/10 transition-colors ${
                           language === langCode
-                            ? 'font-bold text-[#E86F68] bg-[#FFF1F2]/70'
-                            : 'text-[#70502E]'
+                            ? 'font-bold text-[#80A1D4] bg-[#80A1D4]/10'
+                            : 'text-[#1E293B]'
                         }`}
                       >
                         <span>
@@ -226,9 +226,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setCurrDropdownOpen(!currDropdownOpen);
                     setLangDropdownOpen(false);
                   }}
-                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#70502E] hover:border-[#E86F68] transition-colors rounded-md border border-[#E2E8F0] bg-white whitespace-nowrap"
+                  className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#1E293B] hover:border-[#80A1D4] transition-colors rounded-md border border-[#E2E8F0] bg-white whitespace-nowrap"
                 >
-                  <Coins className="w-3.5 h-3.5 text-[#E86F68]" />
+                  <Coins className="w-3.5 h-3.5 text-[#FC8184]" />
                   <span>{currency}</span>
                   <ChevronDown className="w-3 h-3 opacity-60" />
                 </button>
@@ -244,10 +244,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                           setCurrency(currCode);
                           setCurrDropdownOpen(false);
                         }}
-                        className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-[#FFF1F2] transition-colors ${
+                        className={`w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-[#80A1D4]/10 transition-colors ${
                           currency === currCode
-                            ? 'font-bold text-[#E86F68] bg-[#FFF1F2]/70'
-                            : 'text-[#70502E]'
+                            ? 'font-bold text-[#80A1D4] bg-[#80A1D4]/10'
+                            : 'text-[#1E293B]'
                         }`}
                       >
                         <span>{currCode}</span>
@@ -261,13 +261,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Cart */}
               <button
                 onClick={onOpenCart}
-                className="relative flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 rounded-full bg-[#70502E] text-white hover:bg-[#E86F68] transition-colors text-xs font-semibold shrink-0 whitespace-nowrap"
+                className="relative flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 rounded-full bg-[#80A1D4] text-white hover:bg-[#FC8184] transition-colors text-xs font-semibold shrink-0 whitespace-nowrap"
                 aria-label="Carret"
               >
                 <ShoppingBag className="w-4 h-4 stroke-[1.75]" />
                 <span className="hidden sm:inline">{cartCount}</span>
                 {cartCount > 0 && (
-                  <span className="sm:hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#E86F68] text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="sm:hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FC8184] text-white text-[10px] font-bold flex items-center justify-center">
                     {cartCount}
                   </span>
                 )}
@@ -294,8 +294,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className={`block px-3 py-2.5 text-sm font-semibold rounded-md transition-colors ${
                     isActive
-                      ? 'bg-[#FFF1F2] text-[#E86F68]'
-                      : 'text-[#70502E] hover:bg-[#FFF1F2] hover:text-[#E86F68]'
+                      ? 'bg-[#80A1D4]/15 text-[#FC8184]'
+                      : 'text-[#1E293B] hover:bg-[#80A1D4]/10'
                   }`}
                 >
                   {link.label}
@@ -310,8 +310,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => setLanguage(langCode)}
                     className={`px-2.5 py-1 text-xs font-bold rounded ${
                       language === langCode
-                        ? 'bg-[#E86F68] text-white'
-                        : 'bg-[#F8FAFC] text-[#70502E] border border-[#E2E8F0]'
+                        ? 'bg-[#FC8184] text-white'
+                        : 'bg-white text-[#1E293B] border border-[#E2E8F0]'
                     }`}
                   >
                     {LANGUAGE_LABELS[langCode]}
@@ -325,8 +325,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onClick={() => setCurrency(currCode)}
                     className={`px-2 py-1 text-xs font-bold rounded ${
                       currency === currCode
-                        ? 'bg-[#70502E] text-white'
-                        : 'bg-[#F8FAFC] text-[#70502E]'
+                        ? 'bg-[#80A1D4] text-white'
+                        : 'bg-white text-[#1E293B] border border-[#E2E8F0]'
                     }`}
                   >
                     {CURRENCIES[currCode].symbol}
@@ -334,8 +334,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ))}
               </div>
             </div>
-            <div className="px-3 pt-2 text-xs text-[#E86F68] font-semibold flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#E86F68]" />
+            <div className="px-3 pt-2 text-xs text-[#1E293B] font-semibold flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[#FC8184]" />
               <span>+9462712372</span>
             </div>
           </div>

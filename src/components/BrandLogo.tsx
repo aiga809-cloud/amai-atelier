@@ -39,8 +39,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     lg: 82,
   };
 
-  const titleColor = inverted ? 'text-white' : 'text-[#70502E]';
-  const subtitleColor = inverted ? 'text-[#E2CEB1]' : 'text-[#E86F68]';
+  const titleColor = inverted ? 'text-white' : 'text-[#FC8184]';
+  const subtitleColor = inverted ? 'text-white/90' : 'text-[#80A1D4]';
 
   if (variant === 'mark') {
     return <BrandMark size={heightSizes[size]} inverted={inverted} className={className} />;

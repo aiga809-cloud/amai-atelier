@@ -214,41 +214,41 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
   return (
     <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 lg:bottom-6 lg:right-6 z-40 flex flex-col items-end">
       {isOpen && (
-        <div className="mb-2.5 sm:mb-3 w-[calc(100vw-1.5rem)] sm:w-[360px] lg:w-[400px] h-[520px] lg:h-[560px] max-h-[75vh] sm:max-h-[80vh] bg-white rounded-2xl border border-[#70502E]/15 shadow-2xl flex flex-col overflow-hidden">
-          {/* Header — Warm Brown + Transparent Logo */}
-          <div className="bg-[#70502E] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <div className="mb-2.5 sm:mb-3 w-[calc(100vw-1.5rem)] sm:w-[360px] lg:w-[400px] h-[520px] lg:h-[560px] max-h-[75vh] sm:max-h-[80vh] bg-white rounded-2xl border border-[#80A1D4]/30 shadow-2xl flex flex-col overflow-hidden">
+          {/* Header — Soft Blue + Transparent Logo */}
+          <div className="bg-[#80A1D4] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
                 <img
                   src="/assets/aistudio/amai_logo_transparent.png"
                   alt="Neko Assistant"
-                  className="w-full h-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+                  className="w-full h-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
                 />
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#70502E]" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#80A1D4]" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <h3 className="font-serif text-lg font-bold leading-none truncate">
                     {ui.title}
                   </h3>
-                  <span className="text-[10px] font-bold text-[#FFF1F2] uppercase tracking-wider">
+                  <span className="text-[10px] font-bold text-white/90 uppercase tracking-wider">
                     · {ui.online}
                   </span>
                 </div>
-                <p className="text-[11px] text-white/80 truncate mt-1">{ui.subtitle}</p>
+                <p className="text-[11px] text-white/85 truncate mt-1">{ui.subtitle}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
-              <div className="flex items-center bg-white/10 rounded-md p-0.5 text-[10px] font-bold">
+              <div className="flex items-center bg-white/15 rounded-md p-0.5 text-[10px] font-bold">
                 {(['ca', 'es', 'en'] as Language[]).map((code) => (
                   <button
                     key={code}
                     onClick={() => setChatLang(code)}
                     className={`px-1.5 py-0.5 rounded uppercase transition-colors ${
                       chatLang === code
-                        ? 'bg-[#E86F68] text-white'
-                        : 'text-white/75 hover:text-white'
+                        ? 'bg-[#FC8184] text-white'
+                        : 'text-white/85 hover:text-white'
                     }`}
                   >
                     {code}
@@ -259,14 +259,14 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                 onClick={handleReset}
                 title={ui.reset}
                 aria-label={ui.reset}
-                className="p-1.5 text-white/75 hover:text-[#E86F68] transition-colors"
+                className="p-1.5 text-white/85 hover:text-white transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
               <button
                 onClick={() => setIsOpen(false)}
                 aria-label="Tancar xat"
-                className="p-1.5 text-white/75 hover:text-[#E86F68] transition-colors"
+                className="p-1.5 text-white/85 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -274,7 +274,7 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
           </div>
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F8FAFC]">
+          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-white">
             {messages.map((msg, idx) => {
               const isUser = msg.role === 'user';
               const isLastBot = !isUser && idx === messages.length - 1;
@@ -287,8 +287,8 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                   <div
                     className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-2xs ${
                       isUser
-                        ? 'bg-[#70502E] text-white rounded-br-sm'
-                        : 'bg-white text-[#70502E] border border-[#E2E8F0] rounded-bl-sm'
+                        ? 'bg-[#80A1D4] text-white rounded-br-sm'
+                        : 'bg-white text-[#1E293B] border border-[#E2E8F0] rounded-bl-sm'
                     }`}
                   >
                     <p className="whitespace-pre-line">{msg.text}</p>
@@ -298,7 +298,7 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                   {msg.showContactAction && (
                     <button
                       onClick={goToContact}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFF1F2] border border-[#E86F68]/40 text-[#E86F68] hover:bg-[#E86F68] hover:text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#80A1D4]/15 border border-[#80A1D4]/40 text-[#1E293B] hover:bg-[#80A1D4] hover:text-white text-xs font-semibold transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>{ui.contactBtn}</span>
@@ -311,11 +311,11 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                       {msg.recommendedProducts.map((product) => (
                         <div
                           key={product.id}
-                          className="bg-white rounded-xl border border-[#E2E8F0] p-2.5 flex items-center gap-3 shadow-2xs hover:border-[#E86F68] transition-colors"
+                          className="bg-white rounded-xl border border-[#80A1D4]/30 p-2.5 flex items-center gap-3 shadow-2xs hover:border-[#80A1D4] transition-colors"
                         >
                           <div
                             onClick={() => onSelectProduct(product)}
-                            className="w-14 h-14 rounded-lg bg-white border border-[#F1F5F9] overflow-hidden shrink-0 cursor-pointer"
+                            className="w-14 h-14 rounded-lg bg-white border border-[#80A1D4]/15 overflow-hidden shrink-0 cursor-pointer"
                           >
                             <ProductImage
                               src={product.images[0]}
@@ -324,17 +324,17 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-[10px] font-bold text-[#87633C] truncate">
+                            <p className="text-[10px] font-bold text-[#FC8184] truncate">
                               {product.animeName} · {product.sku}
                             </p>
                             <h4
                               onClick={() => onSelectProduct(product)}
-                              className="font-serif text-sm font-bold text-[#70502E] truncate cursor-pointer hover:text-[#E86F68]"
+                              className="font-serif text-sm font-bold text-[#1E293B] truncate cursor-pointer hover:text-[#FC8184]"
                             >
                               {getProductTitle(product, chatLang)}
                             </h4>
                             <div className="flex items-center justify-between gap-2 mt-1">
-                              <span className="text-xs font-bold text-[#E86F68]">
+                              <span className="text-xs font-bold text-[#80A1D4]">
                                 {product.priceEur !== undefined
                                   ? formatPrice(product.priceEur, currency)
                                   : ui.priceOnRequest}
@@ -342,7 +342,7 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                               <div className="flex items-center gap-1">
                                 <button
                                   onClick={() => onSelectProduct(product)}
-                                  className="px-2 py-1 rounded border border-[#E2E8F0] text-[10px] font-semibold text-[#70502E] hover:border-[#70502E] inline-flex items-center gap-1"
+                                  className="px-2 py-1 rounded border border-[#80A1D4]/30 text-[10px] font-semibold text-[#1E293B] hover:border-[#80A1D4] inline-flex items-center gap-1"
                                 >
                                   <Eye className="w-3 h-3" />
                                   {ui.viewBtn}
@@ -351,7 +351,7 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                                 product.availability === 'in_stock' ? (
                                   <button
                                     onClick={() => onQuickAdd(product)}
-                                    className="px-2 py-1 rounded bg-[#70502E] hover:bg-[#E86F68] text-white text-[10px] font-semibold inline-flex items-center gap-1 transition-colors"
+                                    className="px-2 py-1 rounded bg-[#80A1D4] hover:bg-[#FC8184] text-white text-[10px] font-semibold inline-flex items-center gap-1 transition-colors"
                                   >
                                     <ShoppingBag className="w-3 h-3" />
                                     {ui.addBtn}
@@ -362,7 +362,7 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                                       setIsOpen(false);
                                       onRequestInfo(product);
                                     }}
-                                    className="px-2 py-1 rounded bg-[#E86F68] hover:bg-[#70502E] text-white text-[10px] font-semibold transition-colors"
+                                    className="px-2 py-1 rounded bg-[#FC8184] hover:bg-[#80A1D4] text-white text-[10px] font-semibold transition-colors"
                                   >
                                     {ui.infoBtn}
                                   </button>
@@ -382,7 +382,7 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
                         <button
                           key={cIdx}
                           onClick={() => sendMessage(chip)}
-                          className="px-2.5 py-1.5 rounded-lg bg-white border border-[#70502E]/20 text-[11px] font-semibold text-[#70502E] hover:bg-[#E86F68] hover:text-white hover:border-[#E86F68] transition-colors"
+                          className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E2E8F0] text-[11px] font-semibold text-[#1E293B] hover:bg-[#80A1D4] hover:text-white hover:border-[#80A1D4] transition-colors"
                         >
                           {chip}
                         </button>
@@ -395,13 +395,13 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
           </div>
 
           {/* Footer Bar (guided option mode without typing input) */}
-          <div className="px-4 py-2.5 bg-white border-t border-[#E2E8F0] flex items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-2.5 bg-white border-t border-[#80A1D4]/20 flex items-center justify-between gap-2 shrink-0">
             <span className="text-[11px] text-[#64748B] truncate">{ui.chooseOptionHint}</span>
             {messages.length > 1 && (
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] font-semibold text-[#70502E] hover:border-[#E86F68] hover:text-[#E86F68] transition-colors shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#80A1D4]/30 text-[11px] font-semibold text-[#1E293B] hover:border-[#80A1D4] hover:text-[#80A1D4] transition-colors shrink-0"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>{ui.backToMenu}</span>
@@ -415,24 +415,26 @@ export const NekoAssistant: React.FC<NekoAssistantProps> = ({
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Obrir Neko Assistant"
-        className="group flex items-center gap-2 sm:gap-2.5 px-2.5 py-1.5 sm:pl-3 sm:pr-4 sm:py-2 rounded-full bg-[#70502E] hover:bg-[#E86F68] text-white shadow-xl border-2 border-white transition-all duration-300"
+        className="group flex items-center gap-2 sm:gap-2.5 px-2.5 py-1.5 sm:pl-3 sm:pr-4 sm:py-2 rounded-full bg-[#80A1D4] hover:bg-[#FC8184] text-white shadow-xl border-2 border-white transition-all duration-300"
       >
         <div className="relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
           <img
             src="/assets/aistudio/amai_logo_transparent.png"
             alt="Neko Assistant"
-            className="w-full h-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+            className="w-full h-full object-contain drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
           />
-          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#70502E]" />
+          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#80A1D4]" />
         </div>
         <div className="hidden sm:block text-left leading-tight">
           <span className="block text-xs font-bold tracking-wide">{ui.title}</span>
-          <span className="block text-[10px] text-[#FFF1F2] font-semibold">
+          <span className="block text-[10px] text-white/90 font-semibold">
             {isOpen ? '×' : ui.online}
           </span>
         </div>
         <span className="sm:hidden text-[11px] font-bold tracking-wide pr-0.5">Neko</span>
-        {!isOpen && <MessageCircle className="hidden sm:block w-4 h-4 text-[#FFF1F2] group-hover:text-white ml-0.5" />}
+        {!isOpen && (
+          <MessageCircle className="hidden sm:block w-4 h-4 text-white/90 group-hover:text-white ml-0.5" />
+        )}
       </button>
     </div>
   );

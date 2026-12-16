@@ -200,7 +200,7 @@ export function App() {
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#70502E] font-sans">
+    <div className="min-h-screen flex flex-col bg-white text-[#1E293B] font-sans">
       <Navbar
         language={language}
         setLanguage={setLanguage}
@@ -335,9 +335,9 @@ export function App() {
           key={cartToast.key}
           role="status"
           aria-live="polite"
-          className="fixed top-20 left-3 right-3 sm:left-auto sm:right-6 sm:top-24 z-50 sm:w-80 bg-white border-2 border-[#70502E]/20 rounded-xl shadow-xl p-3 flex items-center gap-3 animate-[fadeIn_0.2s_ease-out]"
+          className="fixed top-20 left-3 right-3 sm:left-auto sm:right-6 sm:top-24 z-50 sm:w-80 bg-white border-2 border-[#80A1D4]/50 rounded-xl shadow-xl p-3 flex items-center gap-3 animate-[fadeIn_0.2s_ease-out]"
         >
-          <div className="w-11 h-11 rounded-lg bg-white border border-[#E2E8F0] p-1 shrink-0 overflow-hidden">
+          <div className="w-11 h-11 rounded-lg bg-white border border-[#80A1D4]/25 p-1 shrink-0 overflow-hidden">
             <img
               src={cartToast.image}
               alt={cartToast.title}
@@ -355,7 +355,7 @@ export function App() {
                   : 'Producte a la cistella!'}
               </span>
             </div>
-            <p className="text-[11px] text-[#70502E] font-medium truncate mt-0.5">
+            <p className="text-[11px] text-[#1E293B] font-medium truncate mt-0.5">
               {cartToast.title}
             </p>
             <button
@@ -364,7 +364,7 @@ export function App() {
                 setCartToast(null);
                 setIsCartOpen(true);
               }}
-              className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#E86F68] hover:text-[#70502E] transition-colors"
+              className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#FC8184] hover:text-[#80A1D4] transition-colors"
             >
               <ShoppingBag className="w-3 h-3" />
               <span>
@@ -380,7 +380,7 @@ export function App() {
             type="button"
             onClick={() => setCartToast(null)}
             aria-label="Tancar"
-            className="p-1 text-[#94A3B8] hover:text-[#70502E] self-start"
+            className="p-1 text-[#94A3B8] hover:text-[#1E293B] self-start"
           >
             <X className="w-4 h-4" />
           </button>

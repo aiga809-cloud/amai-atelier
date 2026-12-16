@@ -266,40 +266,40 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
   return (
     <section
       id="seguimiento"
-      className="py-10 md:py-14 lg:py-20 bg-[#E2CEB1]/35 border-y border-[#70502E]/20 scroll-mt-24"
+      className="py-10 md:py-14 lg:py-20 bg-white border-y border-[#80A1D4]/25 scroll-mt-24"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6 md:mb-8 lg:mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#E86F68] mb-1.5 sm:mb-2">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FC8184] mb-1.5 sm:mb-2">
             {copy.kicker}
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#70502E] tracking-tight">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FC8184] tracking-tight">
             {copy.title}
           </h2>
-          <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[#70502E]/80">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[#475569]">
             {copy.subtitle}
           </p>
         </div>
 
         {/* Search Card */}
-        <div className="bg-white rounded-2xl border border-[#70502E]/25 shadow-sm p-4 sm:p-6 lg:p-8">
+        <div className="bg-white rounded-2xl border border-[#80A1D4]/35 shadow-sm p-4 sm:p-6 lg:p-8">
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#70502E]/50 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#80A1D4] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={trackingInput}
                 onChange={(e) => setTrackingInput(e.target.value)}
                 placeholder={copy.placeholder}
                 aria-label={copy.ariaLabel}
-                className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#70502E]/35 bg-[#E2CEB1]/30 text-sm text-[#70502E] placeholder:text-[#70502E]/50 focus:outline-none focus:border-[#70502E] focus:bg-white transition-colors"
+                className="w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#80A1D4]/35 bg-white text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#80A1D4] transition-colors"
               />
             </div>
             <button
               type="submit"
               disabled={loading || !trackingInput.trim()}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#70502E] text-white text-sm font-semibold hover:bg-[#87633C] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#80A1D4] text-white text-sm font-semibold hover:bg-[#FC8184] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 cursor-pointer"
             >
               {loading ? (
                 <>
@@ -316,14 +316,14 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
           </form>
 
           {/* Quick Demo Codes */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#70502E]/65">
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
             <span>{copy.demoCodesLabel}</span>
             {DEMO_CODES.map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => handleQuickCode(code)}
-                className="px-2.5 py-1 rounded-lg bg-[#E2CEB1] border border-[#70502E]/15 text-[#70502E] font-mono font-semibold hover:bg-[#70502E] hover:text-white transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[#80A1D4]/15 border border-[#80A1D4]/30 text-[#1E293B] font-mono font-semibold hover:bg-[#80A1D4] hover:text-white transition-colors cursor-pointer"
               >
                 {code}
               </button>
@@ -332,19 +332,19 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
 
           {/* Loading State */}
           {loading && (
-            <div className="mt-8 py-10 flex flex-col items-center justify-center text-center border-t border-[#70502E]/10">
-              <Loader2 className="w-8 h-8 text-[#70502E] animate-spin mb-3" />
-              <p className="text-sm font-medium text-[#70502E]">{copy.loadingText}</p>
+            <div className="mt-8 py-10 flex flex-col items-center justify-center text-center border-t border-[#E2E8F0]">
+              <Loader2 className="w-8 h-8 text-[#80A1D4] animate-spin mb-3" />
+              <p className="text-sm font-medium text-[#1E293B]">{copy.loadingText}</p>
             </div>
           )}
 
           {/* Not Found Message */}
           {!loading && notFound && (
-            <div className="mt-6 rounded-xl bg-[#E2CEB1] border border-[#70502E]/15 p-5 flex items-start gap-3">
-              <Package className="w-5 h-5 text-[#70502E] shrink-0 mt-0.5" />
+            <div className="mt-6 rounded-xl bg-[#80A1D4]/10 border border-[#80A1D4]/30 p-5 flex items-start gap-3">
+              <Package className="w-5 h-5 text-[#FC8184] shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-[#70502E]">{copy.notFoundTitle}</p>
-                <p className="text-xs text-[#70502E]/70 mt-1">{copy.notFoundDesc}</p>
+                <p className="text-sm font-semibold text-[#1E293B]">{copy.notFoundTitle}</p>
+                <p className="text-xs text-[#475569] mt-1">{copy.notFoundDesc}</p>
               </div>
             </div>
           )}
@@ -359,14 +359,14 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
 
           {/* Shipment Result */}
           {!loading && shipment && progress && (
-            <div className="mt-8 pt-8 border-t border-[#70502E]/10 space-y-6">
+            <div className="mt-8 pt-8 border-t border-[#E2E8F0] space-y-6">
               {/* Top Summary Bar */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#E2CEB1] rounded-xl p-5 border border-[#70502E]/10">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#80A1D4]/15 rounded-xl p-5 border border-[#80A1D4]/30">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#70502E]/60">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
                     {copy.trackingCodeLabel}
                   </span>
-                  <p className="font-mono text-xl font-bold text-[#70502E] mt-0.5">
+                  <p className="font-mono text-xl font-bold text-[#1E293B] mt-0.5">
                     {shipment.tracking_code}
                   </p>
                 </div>
@@ -376,7 +376,7 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold ${
                       progress.isDelivered
                         ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                        : 'bg-[#70502E] text-white'
+                        : 'bg-[#80A1D4] text-white'
                     }`}
                   >
                     {progress.isDelivered ? (
@@ -393,17 +393,17 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
 
               {/* Progress Bar */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#70502E]">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#1E293B]">
                   <span>{copy.progressLabel}</span>
-                  <span className={progress.isDelivered ? 'text-emerald-700' : 'text-[#70502E]'}>
+                  <span className={progress.isDelivered ? 'text-emerald-700' : 'text-[#80A1D4]'}>
                     {progress.percent}%
                   </span>
                 </div>
 
-                <div className="w-full h-3 rounded-full bg-[#E2CEB1] border border-[#70502E]/12 overflow-hidden">
+                <div className="w-full h-3 rounded-full bg-[#E2E8F0] border border-[#E2E8F0] overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-700 ease-out ${
-                      progress.isDelivered ? 'bg-emerald-600' : 'bg-[#70502E]'
+                      progress.isDelivered ? 'bg-emerald-600' : 'bg-[#80A1D4]'
                     }`}
                     style={{ width: `${progress.percent}%` }}
                   />
@@ -415,8 +415,8 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
                       progress.stepIndex >= 0
                         ? progress.isDelivered
                           ? 'text-emerald-700 font-semibold'
-                          : 'text-[#70502E] font-semibold'
-                        : 'text-[#70502E]/45'
+                          : 'text-[#80A1D4] font-semibold'
+                        : 'text-[#94A3B8]'
                     }`}
                   >
                     <Warehouse className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
@@ -427,8 +427,8 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
                       progress.stepIndex >= 1
                         ? progress.isDelivered
                           ? 'text-emerald-700 font-semibold'
-                          : 'text-[#70502E] font-semibold'
-                        : 'text-[#70502E]/45'
+                          : 'text-[#80A1D4] font-semibold'
+                        : 'text-[#94A3B8]'
                     }`}
                   >
                     <Truck className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
@@ -438,7 +438,7 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
                     className={`flex items-center justify-end gap-1 sm:gap-1.5 text-right ${
                       progress.isDelivered
                         ? 'text-emerald-700 font-semibold'
-                        : 'text-[#70502E]/45'
+                        : 'text-[#94A3B8]'
                     }`}
                   >
                     <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
@@ -448,25 +448,25 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
               </div>
 
               {/* Route Banner */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 rounded-xl border border-[#70502E]/12 bg-white p-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-3 rounded-xl border border-[#80A1D4]/30 bg-white p-4">
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-[#70502E]/55 font-semibold">
+                  <span className="text-[11px] uppercase tracking-wider text-[#64748B] font-semibold">
                     {copy.originLabel}
                   </span>
-                  <p className="text-sm sm:text-base font-bold text-[#70502E] mt-0.5">
+                  <p className="text-sm sm:text-base font-bold text-[#1E293B] mt-0.5">
                     {shipment.origin}
                   </p>
                 </div>
-                <div className="hidden sm:flex items-center justify-center text-[#70502E]/40">
-                  <div className="h-px flex-1 bg-[#70502E]/20" />
-                  <ArrowRight className="w-4 h-4 mx-2 text-[#70502E]" />
-                  <div className="h-px flex-1 bg-[#70502E]/20" />
+                <div className="hidden sm:flex items-center justify-center text-[#80A1D4]">
+                  <div className="h-px flex-1 bg-[#80A1D4]/40" />
+                  <ArrowRight className="w-4 h-4 mx-2 text-[#80A1D4]" />
+                  <div className="h-px flex-1 bg-[#80A1D4]/40" />
                 </div>
                 <div className="sm:text-right">
-                  <span className="text-[11px] uppercase tracking-wider text-[#70502E]/55 font-semibold">
+                  <span className="text-[11px] uppercase tracking-wider text-[#64748B] font-semibold">
                     {copy.destinationLabel}
                   </span>
-                  <p className="text-sm sm:text-base font-bold text-[#70502E] mt-0.5">
+                  <p className="text-sm sm:text-base font-bold text-[#1E293B] mt-0.5">
                     {shipment.destination}
                   </p>
                 </div>
@@ -474,50 +474,50 @@ export const OrderTrackingSection: React.FC<OrderTrackingSectionProps> = ({ lang
 
               {/* Details Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="rounded-xl bg-[#E2CEB1] border border-[#70502E]/10 p-4">
-                  <div className="flex items-center gap-2 text-[#70502E]/65 text-xs font-semibold mb-1">
-                    <User className="w-3.5 h-3.5" />
+                <div className="rounded-xl bg-[#80A1D4]/10 border border-[#80A1D4]/30 p-4">
+                  <div className="flex items-center gap-2 text-[#64748B] text-xs font-semibold mb-1">
+                    <User className="w-3.5 h-3.5 text-[#80A1D4]" />
                     <span>{copy.clientLabel}</span>
                   </div>
-                  <p className="text-sm font-bold text-[#70502E]">{shipment.client}</p>
+                  <p className="text-sm font-bold text-[#1E293B]">{shipment.client}</p>
                 </div>
 
-                <div className="rounded-xl bg-[#E2CEB1] border border-[#70502E]/10 p-4">
-                  <div className="flex items-center gap-2 text-[#70502E]/65 text-xs font-semibold mb-1">
-                    <Package className="w-3.5 h-3.5" />
+                <div className="rounded-xl bg-[#80A1D4]/10 border border-[#80A1D4]/30 p-4">
+                  <div className="flex items-center gap-2 text-[#64748B] text-xs font-semibold mb-1">
+                    <Package className="w-3.5 h-3.5 text-[#FC8184]" />
                     <span>{copy.statusLabel}</span>
                   </div>
                   <p
                     className={`text-sm font-bold ${
-                      progress.isDelivered ? 'text-emerald-700' : 'text-[#70502E]'
+                      progress.isDelivered ? 'text-emerald-700' : 'text-[#1E293B]'
                     }`}
                   >
                     {shipment.status}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#E2CEB1] border border-[#70502E]/10 p-4">
-                  <div className="flex items-center gap-2 text-[#70502E]/65 text-xs font-semibold mb-1">
-                    <MapPin className="w-3.5 h-3.5" />
+                <div className="rounded-xl bg-[#80A1D4]/10 border border-[#80A1D4]/30 p-4">
+                  <div className="flex items-center gap-2 text-[#64748B] text-xs font-semibold mb-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#80A1D4]" />
                     <span>{copy.locationLabel}</span>
                   </div>
-                  <p className="text-sm font-bold text-[#70502E]">{shipment.location}</p>
+                  <p className="text-sm font-bold text-[#1E293B]">{shipment.location}</p>
                 </div>
 
-                <div className="rounded-xl bg-[#E2CEB1] border border-[#70502E]/10 p-4">
-                  <div className="flex items-center gap-2 text-[#70502E]/65 text-xs font-semibold mb-1">
-                    <Calendar className="w-3.5 h-3.5" />
+                <div className="rounded-xl bg-[#80A1D4]/10 border border-[#80A1D4]/30 p-4">
+                  <div className="flex items-center gap-2 text-[#64748B] text-xs font-semibold mb-1">
+                    <Calendar className="w-3.5 h-3.5 text-[#FC8184]" />
                     <span>{copy.etaLabel}</span>
                   </div>
-                  <p className="text-sm font-bold text-[#70502E]">{shipment.eta}</p>
+                  <p className="text-sm font-bold text-[#1E293B]">{shipment.eta}</p>
                 </div>
               </div>
             </div>
           )}
 
           {/* Academic Demo Notice */}
-          <div className="mt-6 pt-4 border-t border-[#70502E]/10 flex items-start gap-2.5 text-xs text-[#70502E]/65">
-            <GraduationCap className="w-4 h-4 text-[#70502E] shrink-0 mt-0.5" />
+          <div className="mt-6 pt-4 border-t border-[#80A1D4]/20 flex items-start gap-2.5 text-xs text-[#64748B]">
+            <GraduationCap className="w-4 h-4 text-[#80A1D4] shrink-0 mt-0.5" />
             <p>{copy.academicNotice}</p>
           </div>
         </div>

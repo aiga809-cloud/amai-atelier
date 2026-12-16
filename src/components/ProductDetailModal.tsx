@@ -74,7 +74,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#70502E]/60 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E293B]/55 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
@@ -84,22 +84,22 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <button
           onClick={onClose}
           aria-label="Tancar"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white border border-[#E2E8F0] text-[#70502E] hover:text-[#E86F68] flex items-center justify-center shadow-sm transition-colors"
+          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white border border-[#80A1D4]/30 text-[#1E293B] hover:text-[#FC8184] flex items-center justify-center shadow-sm transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Left Pure White Image Column */}
-        <div className="md:col-span-6 bg-white p-6 flex flex-col justify-center border-b md:border-b-0 md:border-r border-[#F1F5F9]">
-          <div className="relative aspect-square w-full bg-white rounded-xl border border-[#F1F5F9] overflow-hidden p-2">
+        <div className="md:col-span-6 bg-white p-6 flex flex-col justify-center border-b md:border-b-0 md:border-r border-[#80A1D4]/20">
+          <div className="relative aspect-square w-full bg-white rounded-xl border border-[#80A1D4]/25 overflow-hidden p-2">
             <ProductImage
               src={product.images[0]}
               alt={title}
               imageCrop={product.imageCrop}
             />
           </div>
-          <div className="mt-4 flex items-center gap-2 text-xs text-[#87633C] font-semibold">
-            <ShieldCheck className="w-4 h-4 text-[#E86F68] shrink-0" />
+          <div className="mt-4 flex items-center gap-2 text-xs text-[#475569] font-semibold">
+            <ShieldCheck className="w-4 h-4 text-[#80A1D4] shrink-0" />
             <span>{product.officialLicense}</span>
           </div>
         </div>
@@ -108,26 +108,26 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-5 max-h-[85vh] overflow-y-auto">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="text-[#E86F68] uppercase tracking-wider">
+              <span className="text-[#FC8184] uppercase tracking-wider">
                 {product.animeName}
               </span>
               <span className="text-[#CBD5E1]">·</span>
-              <span className="text-[#87633C]">{product.categoryName}</span>
+              <span className="text-[#80A1D4]">{product.categoryName}</span>
             </div>
 
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#70502E] leading-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#FC8184] leading-tight">
               {title}
             </h2>
 
             <div className="flex items-baseline gap-3">
-              <span className="text-2xl font-bold text-[#70502E]">
+              <span className="text-2xl font-bold text-[#1E293B]">
                 {product.priceEur !== undefined
                   ? formatPrice(product.priceEur, currency)
                   : t.catalog.priceOnRequest}
               </span>
               <span
                 className={`text-xs font-semibold ${
-                  product.availability === 'in_stock' ? 'text-[#87633C]' : 'text-[#E86F68]'
+                  product.availability === 'in_stock' ? 'text-[#80A1D4]' : 'text-[#64748B]'
                 }`}
               >
                 {availabilityLabel}
@@ -140,7 +140,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {/* Variants */}
             {product.variants && product.variants.length > 0 && (
               <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-[#70502E]">
+                <label className="text-xs font-bold uppercase tracking-wider text-[#1E293B]">
                   {t.productModal.selectVariant}
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -150,8 +150,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       onClick={() => setSelectedVariant(variant)}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
                         selectedVariant === variant
-                          ? 'bg-[#70502E] text-white border-[#70502E]'
-                          : 'bg-white text-[#70502E] border-[#E2E8F0] hover:border-[#E86F68]'
+                          ? 'bg-[#80A1D4] text-white border-[#80A1D4]'
+                          : 'bg-white text-[#1E293B] border-[#E2E8F0] hover:border-[#80A1D4]'
                       }`}
                     >
                       {variant}
@@ -161,36 +161,36 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
             )}
 
-            {/* Technical & Reference Specs (SKU, Ref, Material, Dimensions, Weight) */}
-            <div className="bg-[#F8FAFC] rounded-lg p-3.5 border border-[#E2E8F0] space-y-1.5 text-xs">
+            {/* Technical & Reference Specs */}
+            <div className="bg-[#80A1D4]/10 rounded-lg p-3.5 border border-[#80A1D4]/25 space-y-1.5 text-xs">
               <div className="flex justify-between gap-2">
-                <span className="font-semibold text-[#70502E]">{t.productModal.refLabel}:</span>
+                <span className="font-semibold text-[#1E293B]">{t.productModal.refLabel}:</span>
                 <span className="text-[#475569] font-mono">{product.internalRef}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="font-semibold text-[#70502E]">{t.productModal.skuLabel}:</span>
+                <span className="font-semibold text-[#1E293B]">{t.productModal.skuLabel}:</span>
                 <span className="text-[#475569] font-mono">{product.sku}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="font-semibold text-[#70502E]">{t.productModal.materials}:</span>
+                <span className="font-semibold text-[#1E293B]">{t.productModal.materials}:</span>
                 <span className="text-[#475569] text-right">{product.materials}</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="font-semibold text-[#70502E]">{t.productModal.dimensions}:</span>
+                <span className="font-semibold text-[#1E293B]">{t.productModal.dimensions}:</span>
                 <span className="text-[#475569] text-right">{product.dimensions}</span>
               </div>
               {product.weightApprox && (
                 <div className="flex justify-between gap-2">
-                  <span className="font-semibold text-[#70502E]">{t.productModal.weight}:</span>
+                  <span className="font-semibold text-[#1E293B]">{t.productModal.weight}:</span>
                   <span className="text-[#475569] text-right">{product.weightApprox}</span>
                 </div>
               )}
               <div className="flex justify-between gap-2">
-                <span className="font-semibold text-[#70502E]">{t.productModal.origin}:</span>
+                <span className="font-semibold text-[#1E293B]">{t.productModal.origin}:</span>
                 <span className="text-[#475569] text-right">{product.origin}</span>
               </div>
-              <div className="pt-1.5 border-t border-[#E2E8F0] flex items-start gap-1.5 text-[#87633C]">
-                <Truck className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#E86F68]" />
+              <div className="pt-1.5 border-t border-[#E2E8F0] flex items-start gap-1.5 text-[#475569]">
+                <Truck className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#80A1D4]" />
                 <span>{t.productModal.shippingNote}</span>
               </div>
             </div>
@@ -204,14 +204,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   <div className="flex items-center border border-[#E2E8F0] rounded-md bg-[#F8FAFC]">
                     <button
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="p-2.5 text-[#70502E] hover:text-[#E86F68]"
+                      className="p-2.5 text-[#1E293B] hover:text-[#80A1D4]"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="px-3 text-sm font-bold text-[#70502E]">{quantity}</span>
+                    <span className="px-3 text-sm font-bold text-[#1E293B]">{quantity}</span>
                     <button
                       onClick={() => setQuantity(quantity + 1)}
-                      className="p-2.5 text-[#70502E] hover:text-[#E86F68]"
+                      className="p-2.5 text-[#1E293B] hover:text-[#80A1D4]"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -222,7 +222,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       onBuyNow(product, quantity, selectedVariant);
                       onClose();
                     }}
-                    className="flex-1 py-3 px-4 rounded-md bg-[#E86F68] hover:bg-[#70502E] text-white text-xs sm:text-sm font-semibold transition-colors"
+                    className="flex-1 py-3 px-4 rounded-md bg-[#FC8184] hover:bg-[#80A1D4] text-white text-xs sm:text-sm font-semibold transition-colors"
                   >
                     {t.catalog.buyNow}
                   </button>
@@ -231,8 +231,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClick={() => onToggleWishlist(product.id)}
                     className={`p-3 rounded-md border transition-colors ${
                       isWishlisted
-                        ? 'bg-[#E86F68] border-[#E86F68] text-white'
-                        : 'bg-white border-[#E2E8F0] text-[#70502E] hover:border-[#E86F68]'
+                        ? 'bg-[#FC8184] border-[#FC8184] text-white'
+                        : 'bg-white border-[#80A1D4]/30 text-[#1E293B] hover:border-[#FC8184]'
                     }`}
                   >
                     <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -242,7 +242,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={handleAdd}
-                    className="py-2.5 px-3 rounded-md bg-[#70502E] hover:bg-[#87633C] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                    className="py-2.5 px-3 rounded-md bg-[#80A1D4] hover:bg-[#FC8184] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                   >
                     {addedFeedback ? (
                       <>
@@ -261,7 +261,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       onClose();
                       onRequestInfo(product);
                     }}
-                    className="py-2.5 px-3 rounded-md border border-[#70502E] text-[#70502E] hover:bg-[#FFF1F2] hover:border-[#E86F68] hover:text-[#E86F68] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+                    className="py-2.5 px-3 rounded-md border border-[#80A1D4] text-[#80A1D4] hover:bg-[#80A1D4] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>{t.catalog.requestInfo}</span>
@@ -274,7 +274,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                       onClose();
                       onOpenCart();
                     }}
-                    className="w-full py-1.5 text-xs font-bold text-[#E86F68] hover:underline"
+                    className="w-full py-1.5 text-xs font-bold text-[#FC8184] hover:text-[#80A1D4] hover:underline"
                   >
                     {t.productModal.viewInCart} →
                   </button>
@@ -287,7 +287,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     onClose();
                     onRequestInfo(product);
                   }}
-                  className="flex-1 py-3 px-4 rounded-md bg-[#E86F68] hover:bg-[#70502E] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 py-3 px-4 rounded-md bg-[#FC8184] hover:bg-[#80A1D4] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>{t.catalog.requestInfo}</span>
@@ -296,8 +296,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   onClick={() => onToggleWishlist(product.id)}
                   className={`p-3 rounded-md border transition-colors ${
                     isWishlisted
-                      ? 'bg-[#E86F68] border-[#E86F68] text-white'
-                      : 'bg-white border-[#E2E8F0] text-[#70502E] hover:border-[#E86F68]'
+                      ? 'bg-[#FC8184] border-[#FC8184] text-white'
+                      : 'bg-white border-[#80A1D4]/30 text-[#1E293B] hover:border-[#FC8184]'
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />

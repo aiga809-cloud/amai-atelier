@@ -49,9 +49,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       : t.catalog.statusPending;
 
   return (
-    <article className="group bg-white rounded-xl border border-[#E2E8F0] hover:border-[#E86F68] shadow-[0_2px_10px_rgba(112,80,46,0.06)] hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden">
+    <article className="group bg-white rounded-xl border border-[#80A1D4]/35 hover:border-[#80A1D4] shadow-[0_2px_10px_rgba(128,161,212,0.12)] hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden">
       {/* Pure White Product Photo Frame */}
-      <div className="relative bg-white p-3 border-b border-[#F1F5F9]">
+      <div className="relative bg-white p-3 border-b border-[#80A1D4]/15">
         <div
           onClick={() => onSelectProduct(product)}
           className="relative aspect-square w-full bg-white rounded-lg overflow-hidden cursor-pointer"
@@ -64,10 +64,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           />
         </div>
 
-        {/* Status tag in brand Pink or Blue */}
+        {/* Status tag in brand Pink */}
         <div className="absolute top-4 left-4 flex flex-col gap-1 pointer-events-none">
           {product.isNew && (
-            <span className="bg-[#E86F68] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">
+            <span className="bg-[#FC8184] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-sm">
               {t.catalog.newBadge}
             </span>
           )}
@@ -83,8 +83,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             aria-label="Favorits"
             className={`w-8 h-8 rounded-full flex items-center justify-center border shadow-2xs transition-colors ${
               isWishlisted
-                ? 'bg-[#E86F68] border-[#E86F68] text-white'
-                : 'bg-white border-[#E2E8F0] text-[#70502E] hover:border-[#E86F68] hover:text-[#E86F68]'
+                ? 'bg-[#FC8184] border-[#FC8184] text-white'
+                : 'bg-white border-[#80A1D4]/30 text-[#1E293B] hover:border-[#FC8184] hover:text-[#FC8184]'
             }`}
           >
             <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -95,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onSelectProduct(product);
             }}
             aria-label={t.catalog.viewProduct}
-            className="w-8 h-8 rounded-full bg-white border border-[#E2E8F0] text-[#70502E] hover:border-[#70502E] flex items-center justify-center shadow-2xs transition-colors"
+            className="w-8 h-8 rounded-full bg-white border border-[#80A1D4]/30 text-[#1E293B] hover:border-[#80A1D4] hover:text-[#80A1D4] flex items-center justify-center shadow-2xs transition-colors"
           >
             <Eye className="w-4 h-4" />
           </button>
@@ -106,12 +106,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div className="p-4 flex flex-col flex-1 justify-between bg-white space-y-3">
         <div>
           <div className="flex items-center justify-between gap-2 text-[11px] font-sans font-semibold mb-1">
-            <span className="text-[#87633C] truncate">{product.animeName}</span>
+            <span className="text-[#FC8184] truncate">{product.animeName}</span>
             <span className="text-[#94A3B8] font-mono text-[10px] shrink-0">{product.sku}</span>
           </div>
           <h3
             onClick={() => onSelectProduct(product)}
-            className="font-serif text-lg font-bold text-[#70502E] leading-snug cursor-pointer hover:text-[#E86F68] transition-colors line-clamp-2"
+            className="font-serif text-lg font-bold text-[#1E293B] leading-snug cursor-pointer hover:text-[#FC8184] transition-colors line-clamp-2"
           >
             {title}
           </h3>
@@ -120,16 +120,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#F1F5F9] space-y-2.5">
+        <div className="pt-3 border-t border-[#80A1D4]/15 space-y-2.5">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="font-sans text-base sm:text-lg font-bold text-[#70502E]">
+            <span className="font-sans text-base sm:text-lg font-bold text-[#FC8184]">
               {product.priceEur !== undefined
                 ? formatPrice(product.priceEur, currency)
                 : t.catalog.priceOnRequest}
             </span>
             <span
               className={`text-[11px] font-sans font-semibold ${
-                product.availability === 'in_stock' ? 'text-[#87633C]' : 'text-[#E86F68]'
+                product.availability === 'in_stock' ? 'text-[#80A1D4]' : 'text-[#64748B]'
               }`}
             >
               {availabilityLabel}
@@ -141,16 +141,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => onBuyNow(product)}
-                className="py-2 px-2.5 rounded-md bg-[#E86F68] hover:bg-[#70502E] text-white text-[11px] font-sans font-semibold transition-colors"
+                className="py-2 px-2.5 rounded-md bg-[#FC8184] hover:bg-[#80A1D4] text-white text-[11px] font-sans font-semibold transition-colors"
               >
                 {t.catalog.buyNow}
               </button>
               <button
                 onClick={handleCardQuickAdd}
-                className={`py-2 px-2.5 rounded-md text-white text-[11px] font-sans font-semibold flex items-center justify-center gap-1 transition-colors ${
+                className={`py-2 px-2.5 rounded-md text-[11px] font-sans font-semibold flex items-center justify-center gap-1 transition-colors ${
                   justAdded
-                    ? 'bg-emerald-600 hover:bg-emerald-700'
-                    : 'bg-[#70502E] hover:bg-[#87633C]'
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                    : 'bg-[#80A1D4] hover:bg-[#FC8184] text-white'
                 }`}
               >
                 {justAdded ? (
@@ -176,13 +176,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => onSelectProduct(product)}
-                className="py-2 px-2.5 rounded-md border border-[#70502E] text-[#70502E] hover:bg-[#70502E] hover:text-white text-[11px] font-sans font-semibold transition-colors"
+                className="py-2 px-2.5 rounded-md border border-[#80A1D4] text-[#80A1D4] hover:bg-[#80A1D4] hover:text-white text-[11px] font-sans font-semibold transition-colors"
               >
                 {t.catalog.viewProduct}
               </button>
               <button
                 onClick={() => onRequestInfo(product)}
-                className="py-2 px-2.5 rounded-md bg-[#E86F68] hover:bg-[#70502E] text-white text-[11px] font-sans font-semibold flex items-center justify-center gap-1 transition-colors"
+                className="py-2 px-2.5 rounded-md bg-[#FC8184] hover:bg-[#80A1D4] text-white text-[11px] font-sans font-semibold flex items-center justify-center gap-1 transition-colors"
               >
                 <MessageSquare className="w-3 h-3" />
                 <span className="truncate">{t.catalog.requestInfo}</span>
