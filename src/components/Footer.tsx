@@ -6,8 +6,8 @@ import { TRANSLATIONS } from '../data/translations';
 import { BrandLogo } from './BrandLogo';
 
 // Update date and increment version number on every change from now on
-const LAST_UPDATED_DATE = '09/12/2026';
-const APP_VERSION = '06';
+const LAST_UPDATED_DATE = '16/12/2026';
+const APP_VERSION = '07';
 
 interface FooterProps {
   language: Language;
